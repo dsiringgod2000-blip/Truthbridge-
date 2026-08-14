@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17144d">
+<title>TruthBridge</title>
+<style>
+:root{--ink:#15152b;--muted:#6f7182;--purple:#5b4bdb;--bg:#f7f7fb;--card:#fff;--green:#20a968;--red:#e45757}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+.app{max-width:480px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:76px}
+.top{padding:22px 18px 12px;background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid #eee}
+.brand{font-weight:900;font-size:25px;color:#2e2aa7}.brand span{color:#6a5ce7}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}.tabs b{color:var(--ink);border-bottom:2px solid var(--purple);padding-bottom:9px}
+main{padding:14px}.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px #0000000a}
+.meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.tag{display:inline-block;background:#eee9ff;color:#5544bd;border-radius:10px;padding:4px 8px;font-size:10px;font-weight:800;margin:8px 0}
+h2{font-size:18px;line-height:1.25;margin:7px 0 12px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.bar{height:9px;background:#f0f0f4;border-radius:99px;overflow:hidden;display:flex;margin:12px 0}.for{background:#2dbb76}.against{background:#ef6969}
+.actions{display:flex;gap:8px}.btn{border:0;border-radius:12px;padding:11px 13px;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:#fff}.ghost{background:#f1efff;color:#4c3bc0}.green{background:#e9f9f0;color:#13824e}.red{background:#ffeded;color:#b63c3c}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:480px;width:100%;height:68px;background:#fff;border-top:1px solid #e9e9ee;display:flex;justify-content:space-around;z-index:10}.nav button{background:none;border:0;color:#7b7c8b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav button.active{color:#5544d2;font-weight:800}.ico{font-size:21px}
+.screen{display:none}.screen.active{display:block}
+input,textarea{width:100%;border:1px solid #dddde7;border-radius:13px;padding:13px;font:inherit;outline:none}textarea{min-height:120px;resize:vertical}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice button{text-align:left;padding:14px;border-radius:14px;border:1px solid #ddd;background:#fff}.choice strong{display:block;margin-bottom:5px}.choice button.selected{border-color:var(--purple);background:#f3f1ff}
+.profileHead{background:linear-gradient(135deg,#181544,#4335a8);color:#fff;margin:-14px -14px 14px;padding:26px 18px;border-radius:0 0 24px 24px}.avatar{width:62px;height:62px;border-radius:50%;background:#fff;color:#4234a4;display:grid;place-items:center;font-size:25px;font-weight:900}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff18;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:18px}.stat span{font-size:9px;opacity:.8}
+.notice{background:#f0edff;border:1px solid #ddd7ff;border-radius:14px;padding:12px;font-size:12px;color:#4538a7;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="home" class="screen active">
+<div class="top"><div class="brand">Truth<span>Bridge</span></div><div class="sub">Think. Question. Verify. Update.</div><div class="tabs"><b>For You</b><span>Following</span><span>Trending</span><span>Questions</span></div></div>
+<main>
+<div class="notice">🔎 <b>Evidence first.</b> TruthBridge helps people compare claims, evidence and uncertainty.</div>
+<div class="card"><div class="meta"><span>ECONOMY · 2h ago</span><span>356 comments</span></div><h2>Will artificial intelligence create more jobs than it replaces in the next 10 years?</h2><div class="bar"><div class="for" style="width:67%"></div><div class="against" style="width:33%"></div></div><div class="meta"><b>67% FOR</b><b>33% AGAINST</b></div><p class="small">Community assessment based on current discussion and evidence.</p><div class="actions"><button class="btn green" onclick="openDiscussion()">Read evidence</button><button class="btn ghost" onclick="openVerify()">Verify a claim</button></div></div>
+<div class="card"><div class="meta"><span>QUESTION · 3h ago</span><span>97 comments</span></div><h2>What overlooked solutions could help the global water crisis?</h2><p class="small">Ask a question, explain your reasoning, and invite evidence-backed answers.</p></div>
+<div class="card"><div class="meta"><span>CLAIM · 5h ago</span></div><h2>The earth has been warming faster since the 1980s.</h2><p class="small">12 sources · 48 community reviews</p></div>
+</main></section>
+
+<section id="verify" class="screen"><div class="top"><div class="brand">Verify</div><div class="sub">Create a claim and invite evidence</div></div><main>
+<div class="card"><label class="small">What is your claim?</label><textarea id="claim" placeholder="Example: Solar power will become cheaper than grid electricity in my region by 2030."></textarea><div class="choice" style="margin-top:12px"><button id="forBtn" onclick="selectSide('forBtn')"><strong>✓ Evidence for</strong><span class="small">Supports the claim</span></button><button id="againstBtn" onclick="selectSide('againstBtn')"><strong>✕ Evidence against</strong><span class="small">Challenges the claim</span></button></div><input id="source" style="margin-top:12px" placeholder="Add a source or link (optional)"><button class="btn primary" style="width:100%;margin-top:12px" onclick="submitClaim()">Publish claim</button></div>
+<div class="card"><h2>How verification works</h2><p class="small">1. State a clear claim.<br>2. Add evidence for or against it.<br>3. Let the community review the evidence.<br>4. The AI Mediator summarizes the strongest arguments and remaining uncertainty.</p></div>
+</main></section>
+
+<section id="discussions" class="screen"><div class="top"><div class="brand">Discussion</div><div class="sub">Evidence-backed disagreement</div></div><main>
+<div class="card"><span class="tag">ECONOMY</span><h2>Will universal basic income reduce poverty significantly?</h2><div class="bar"><div class="for" style="width:62%"></div><div class="against" style="width:38%"></div></div><div class="meta"><b>62% FOR</b><b>38% AGAINST</b></div></div>
+<div class="card"><b>Sarah Johnson · FOR</b><p class="small">Studies from several countries suggest basic income can improve financial stability and access to opportunities.</p><div class="actions"><button class="btn ghost">👍 128</button><button class="btn ghost">Reply</button></div></div>
+<div class="card"><b>Michael Thompson · AGAINST</b><p class="small">A national program could be expensive and may have unintended effects on work incentives.</p><div class="actions"><button class="btn ghost">👍 91</button><button class="btn ghost" onclick="openAI()">AI Mediator</button></div></div>
+</main></section>
+
+<section id="predictions" class="screen"><div class="top"><div class="brand">Predictions</div><div class="sub">Test your forecasts and build a track record</div></div><main>
+<div class="card"><div class="meta"><span>POPULAR</span><span>Closes in 164 days</span></div><h2>Will Bitcoin be above $100,000 by the end of 2026?</h2><div class="actions"><button class="btn green" style="flex:1" onclick="vote('Yes')">YES 68%</button><button class="btn red" style="flex:1" onclick="vote('No')">NO 32%</button></div><p id="voteMsg" class="small"></p></div>
+<div class="card"><h2>Why predictions matter</h2><p class="small">Your reputation grows from measurable accuracy—not follower count. Over time, users can see how often your forecasts were correct.</p></div>
+</main></section>
+
+<section id="profile" class="screen"><main style="padding-top:0"><div class="profileHead"><div class="avatar">DO</div><h2 style="color:#fff;margin-top:12px">Daniel Okoro ✓</h2><div class="small" style="color:#ddd">@daniel.truth · Curious Mind</div><div class="stats"><div class="stat"><b>82</b><span>REPUTATION</span></div><div class="stat"><b>74%</b><span>PREDICTION ACCURACY</span></div><div class="stat"><b>389</b><span>HELPFUL CONTRIBUTIONS</span></div></div></div>
+<div class="card"><h2>Your activity</h2><p class="small">128 claims created · 256 discussions joined · 47 predictions made · 14 positions changed</p></div>
+<div class="card"><b>🧠 Changed position</b><p class="small">“I changed my position after reviewing new evidence.”</p></div>
+</main></section>
+
+<section id="ai" class="screen"><div class="top"><div class="brand">AI Mediator</div><div class="sub">A neutral map of the disagreement</div></div><main><div class="card"><span class="tag">SUMMARY</span><h2>Will universal basic income reduce poverty significantly?</h2><div class="choice"><div class="card" style="margin:0;background:#effaf4"><b>FOR</b><p class="small">Supporters argue it can improve stability and access to opportunities.</p></div><div class="card" style="margin:0;background:#fff1f1"><b>AGAINST</b><p class="small">Critics argue it can be costly and may affect work incentives.</p></div></div></div><div class="card"><h2>Key evidence</h2><p class="small">• Different pilot programs show mixed results.<br>• Effects depend heavily on funding and design.<br>• Long-term outcomes remain uncertain.</p></div><div class="notice">🤝 <b>Area of agreement:</b> both sides agree poverty is a serious issue and that program design matters.</div></main></section>
+
+<nav class="nav"><button class="active" onclick="show('home',this)"><span class="ico">⌂</span>Home</button><button onclick="show('verify',this)"><span class="ico">✓</span>Verify</button><button onclick="show('discussions',this)"><span class="ico">◉</span>Discussions</button><button onclick="show('predictions',this)"><span class="ico">⌁</span>Predictions</button><button onclick="show('profile',this)"><span class="ico">○</span>Profile</button></nav>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');scrollTo(0,0)}
+function openDiscussion(){show('discussions',document.querySelectorAll('.nav button')[2])}
+function openVerify(){show('verify',document.querySelectorAll('.nav button')[1])}
+function openAI(){show('ai');}
+function selectSide(id){document.querySelectorAll('.choice button').forEach(b=>b.classList.remove('selected'));document.getElementById(id).classList.add('selected')}
+function submitClaim(){let c=document.getElementById('claim').value.trim();if(!c){alert('Please enter a claim first.');return}localStorage.setItem('lastClaim',c);alert('Claim saved in this prototype. Next step: connect it to a real database and user accounts.');document.getElementById('claim').value=''}
+function vote(v){document.getElementById('voteMsg').textContent='You selected '+v+'. Your vote is saved for this prototype.';localStorage.setItem('predictionVote',v)}
+</script>
+</body></html>
